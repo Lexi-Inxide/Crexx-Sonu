@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>M.V1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root{
+      --bg:#0b0f14; /* deep space */
+      --card:#0f1620cc; /* glass */
+      --text:#e6edf3;
+      --muted:#a0aec0;
+      --brand:#7c3aed; /* violet */
+      --brand2:#06b6d4; /* cyan */
+      --ring: 0 0 0 2px color-mix(in oklab, var(--brand) 60%, transparent);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:linear-gradient(120deg,#070a0f 0%,#0b1320 35%,#0f1526 100%) fixed;}
+
+    /* Background animated blobs */
+    .blob{position:fixed; inset:auto auto 10% 10%; width:520px; height:520px; filter:blur(60px); opacity:.35; border-radius:50%; background:radial-gradient(circle at 30% 30%, var(--brand), transparent 60%);} 
+    .blob.b2{left:auto; right:5%; bottom:auto; top:8%; background:radial-gradient(circle at 70% 30%, var(--brand2), transparent 60%);} 
+    .blob{animation:float 18s ease-in-out infinite alternate}
+    @keyframes float{to{transform:translateY(-40px) translateX(30px) scale(1.06); opacity:.45}}
+
+    /* Navigation */
+    .nav{position:sticky; top:0; z-index:40; backdrop-filter:saturate(140%) blur(8px); background:linear-gradient(180deg, rgba(11,15,20,.9), rgba(11,15,20,.55)); border-bottom:1px solid rgba(255,255,255,.06)}
+    .container{max-width:1120px; margin:0 auto; padding:0 20px}
+    .row{display:flex; align-items:center; justify-content:space-between}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px}
+    .brand .logo{width:34px; height:34px; display:grid; place-items:center; border-radius:12px; background:linear-gradient(135deg,var(--brand),var(--brand2)); box-shadow:0 10px 30px rgba(124,58,237,.35)}
+    .navlinks{display:flex; gap:8px; align-items:center; justify-content:center}
+    .nav a{color:var(--text); text-decoration:none; padding:10px 14px; border-radius:14px; font-weight:600; font-size:14px; opacity:.9}
+    .nav a:hover{background:rgba(255,255,255,.06)}
+    .cta{display:flex; gap:10px}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:14px; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.04); color:var(--text); text-decoration:none; font-weight:700}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2)); border:0; box-shadow:0 10px 30px rgba(124,58,237,.35)}
+
+    /* Hero */
+    .hero{padding:72px 0 36px}
+    .hero-wrap{display:grid; grid-template-columns: 1.2fr .8fr; gap:40px; align-items:center}
+    .badge{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border:1px solid rgba(255,255,255,.1); border-radius:999px; background:rgba(255,255,255,.04); font-size:12px; color:var(--muted)}
+    .title{font-size:clamp(28px,5vw,52px); line-height:1.08; margin:14px 0; font-weight:900; letter-spacing:.2px}
+    .title .grad{background:linear-gradient(90deg,var(--brand) 0%, var(--brand2) 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .lead{color:#c6d3e1; font-size:clamp(14px,2.2vw,18px)}
+    .hero-actions{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
+
+    .avatar{position:relative; width:min(340px,80%); aspect-ratio:1/1; margin:0 auto; border-radius:50%; padding:10px; background:linear-gradient(135deg, rgba(124,58,237,.5), rgba(6,182,212,.5));}
+    .avatar::after{content:""; position:absolute; inset:12px; border-radius:50%; background:radial-gradient(120% 120% at 30% 20%, rgba(255,255,255,.18), rgba(255,255,255,.06)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12)}
+    .avatar img{position:absolute; inset:18px; width:calc(100% - 36px); height:calc(100% - 36px); object-fit:cover; border-radius:50%; filter:saturate(1.03) contrast(1.02)}
+
+    /* Sections */
+    section{padding:64px 0}
+    .section-head{display:flex; align-items:end; justify-content:space-between; margin-bottom:24px}
+    h2{font-size:clamp(20px,3.5vw,28px); margin:0}
+    .muted{color:var(--muted); font-size:14px}
+
+    .grid{display:grid; gap:16px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.06); padding:18px; border-radius:var(--radius); box-shadow:0 8px 30px rgba(0,0,0,.35)}
+    .card:hover{transform:translateY(-2px); transition:.25s ease; box-shadow:0 12px 36px rgba(0,0,0,.45)}
+
+    /* Skills */
+    .skill-box{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px; border-radius:16px; border:1px solid rgba(255,255,255,.06); background:rgba(255,255,255,.03)}
+    .skill-name{display:flex; align-items:center; gap:10px; font-weight:700}
+    .bar{height:10px; width:100%; background:rgba(255,255,255,.06); border-radius:999px; overflow:hidden}
+    .bar > span{display:block; height:100%; background:linear-gradient(90deg,var(--brand),var(--brand2))}
+
+    /* Timeline */
+    .timeline{position:relative; padding-left:20px}
+    .timeline::before{content:""; position:absolute; left:10px; top:0; bottom:0; width:2px; background:linear-gradient(var(--brand), var(--brand2))}
+    .t-item{position:relative; margin:0 0 18px 0; padding-left:14px}
+    .t-item::before{content:""; position:absolute; left:-2px; top:4px; width:10px; height:10px; border-radius:50%; background:var(--brand2); box-shadow:0 0 0 3px rgba(6,182,212,.18)}
+    .t-title{font-weight:800}
+    .t-meta{font-size:12px; color:var(--muted)}
+
+    /* Projects */
+    .project{display:grid; grid-template-columns: 1fr .8fr; gap:16px; align-items:center}
+    .shot{aspect-ratio:16/9; border-radius:16px; background:linear-gradient(135deg, rgba(124,58,237,.25), rgba(6,182,212,.25)); border:1px dashed rgba(255,255,255,.12); display:grid; place-items:center; font-weight:700; color:#d2d9e3}
+
+    /* Contact */
+    form{display:grid; gap:12px}
+    input, textarea{width:100%; padding:12px 14px; border-radius:14px; border:1px solid rgba(255,255,255,.12); background:rgba(6,9,14,.6); color:var(--text)}
+    textarea{min-height:120px; resize:vertical}
+    .hint{font-size:12px; color:var(--muted)}
+
+    /* Footer */
+    footer{padding:36px 0 60px; color:var(--muted); text-align:center}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-wrap{grid-template-columns: 1fr; text-align:center}
+      .project{grid-template-columns:1fr}
+      .grid.cols-3{grid-template-columns:1fr;}
+      .grid.cols-2{grid-template-columns:1fr;}
+      .navlinks{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="blob"></div>
+  <div class="blob b2"></div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container">
+      <div class="row" style="gap:14px; padding:10px 0;">
+        <div class="brand">
+          <div class="logo"><i data-lucide="sparkles"></i></div>
+          <span>Sonu Magar</span>
+        </div>
+        <div class="navlinks" id="centerNav">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#study">Study</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="cta">
+          <a class="btn" href="#contact"><i data-lucide="mail"></i>Message</a>
+          <a class="btn primary" href="#projects"><i data-lucide="rocket"></i>Hire Me</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <div class="container">
+      <div class="hero-wrap">
+        <div>
+          <span class="badge"><i data-lucide="activity"></i> Available for freelance • Remote</span>
+          <h1 class="title">A passionate developer building <span class="grad">modern & futuristic</span> apps.</h1>
+          <p class="lead" id="typeTarget">Clean code. Crisp UI. Real impact.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#projects"><i data-lucide="flame"></i> See My Work</a>
+            <a class="btn" href="#about"><i data-lucide="user"></i> About Me</a>
+            <a class="btn" href="#skills"><i data-lucide="badge-check"></i> Skills</a>
+          </div>
+        </div>
+        <div>
+          <div class="avatar">
+            <!-- Replace src with your image -->
+            <img src="me.jpg" alt="Your photo"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <h2>About Me</h2>
+        <span class="muted">Who I am & what I do</span>
+      </div>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3 style="margin:0 0 6px 0">👋 Intro</h3>
+          <p>Hi, I'm <strong>Sonu Thapa</strong> — I'm a Student, Reading Computer Science & Loves Coding, Learning, Music, Football
+        <div class="card">
+          <h3 style="margin:0 0 6px 0">🧰 Toolbox</h3>
+          <p>HTML, CSS, JAVA, C#, PYTHON</p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 6px 0">🏹 Mission</h3>
+          <p>Build accessible, Websites, Games, Applications</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-head">
+        <h2>Skills</h2>
+        <span class="muted">Core tech & other skills (progress)</span>
+      </div>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <h3 style="margin:4px 0 12px 0">Core Skills</h3>
+          <div class="grid" style="grid-template-columns:1fr; gap:10px">
+            <div class="skill-box">
+              <div class="skill-name"><i data-lucide="code"></i> C#</div>
+              <div class="bar"><span style="width:20%"></span></div>
+              <span class="muted">20%</span>
+            </div>
+            <div class="skill-box">
+              <div class="skill-name"><i data-lucide="braces"></i> Python</div>
+              <div class="bar"><span style="width:20%"></span></div>
+              <span class="muted">20%</span>
+            </div>
+            <div class="skill-box">
+              <div class="skill-name"><i data-lucide="file-code"></i> HTML</div>
+              <div class="bar"><span style="width:80%"></span></div>
+              <span class="muted">80%</span>
+            </div>
+            <div class="skill-box">
+              <div class="skill-name"><i data-lucide="library"></i> CSS</div>
+              <div class="bar"><span style="width:60%"></span></div>
+              <span class="muted">60%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:4px 0 12px 0">Other Skills (In‑Progress)</h3>
+          <div class="grid" style="grid-template-columns:1fr; gap:10px">
+            <div class="skill-box">
+              <div class="skill-name"><i data-lucide="database"></i> App Development</div>
+              <div class="bar"><span style="width:80%"></span></div>
+              <span class="muted">80%</span>
+            </div>
+            <div class="skill-box">
+              <div class="skill-name"><i data-lucide="terminal"></i>Github</div>
+              <div class="bar"><span style="width:20%"></span></div>
+              <span class="muted">20%</span>
+            </div>
+            <div class="skill-box">
+              <div class="skill-name"><i data-lucide="brain"></i>Games Cheat</div>
+              <div class="bar"><span style="width:70%"></span></div>
+              <span class="muted">70%</span>
+            </div>
+          </div>
+          <p class="hint" style="margin-top:8px">Tip: update these as you grow ✨</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDY / EDUCATION -->
+  <section id="study">
+    <div class="container">
+      <div class="section-head">
+        <h2>Study</h2>
+        <span class="muted">Education & learning path</span>
+      </div>
+      <div class="card">
+        <div class="timeline">
+          <div class="t-item">
+            <div class="t-title">Grade 11 With Computer Science(CS)</div>
+            <div class="t-meta">2025 — Present • Orbit College</div>
+            <p>Focus: Software Engineering, Data Structures, Web Systems, App Development.</p>
+          </div>
+          <div class="t-item">
+            <div class="t-title">Goals</div>
+            <div class="t-meta">2023 — 2029</div>
+            <p>Full‑Stack Web Dev, App Dev.</p>
+          </div>
+          <div class="t-item">
+            <div class="t-title">Self‑Learning</div>
+            <div class="t-meta">Ongoing</div>
+            <p>Daily problem‑solving, open‑source contributions, and reading engineering blogs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS / DEVELOPMENT -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-head">
+        <h2>My Development</h2>
+        <span class="muted">Selected projects</span>
+      </div>
+      <div class="grid">
+        <div class="card project">
+          <div class="shot">Project Screenshot</div>
+          <div>
+            <h3 style="margin:0">Crypto Tracker & Alerts</h3>
+            <p class="muted">Python, FastAPI, React • Real‑time prices, custom alerts, and dashboards.</p>
+            <div style="display:flex; gap:10px; margin-top:8px">
+              <a class="btn" href="#"><i data-lucide="link"></i> Live</a>
+              <a class="btn" href="#"><i data-lucide="github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+        <div class="card project">
+          <div class="shot">Project Screenshot</div>
+          <div>
+            <h3 style="margin:0">Portfolio Generator</h3>
+            <p class="muted">Next.js, Tailwind • Generate stunning portfolios from a JSON resume.</p>
+            <div style="display:flex; gap:10px; margin-top:8px">
+              <a class="btn" href="#"><i data-lucide="link"></i> Live</a>
+              <a class="btn" href="#"><i data-lucide="github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+        <div class="card project">
+          <div class="shot">Project Screenshot</div>
+          <div>
+            <h3 style="margin:0">Mini SaaS Starter</h3>
+            <p class="muted">Django, HTMX • Auth, billing, dashboard, and email built‑in.</p>
+            <div style="display:flex; gap:10px; margin-top:8px">
+              <a class="btn" href="#"><i data-lucide="link"></i> Live</a>
+              <a class="btn" href="#"><i data-lucide="github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <span class="muted">Leave a message for me</span>
+      </div>
+      <div class="grid cols-2">
+        <div class="card">
+          <form id="contactForm">
+            <input required type="text" name="name" placeholder="Your name" />
+            <input required type="email" name="email" placeholder="Email address" />
+            <textarea required name="message" placeholder="Your message..."></textarea>
+            <label style="display:flex; gap:8px; align-items:center; font-size:14px; color:var(--muted)">
+              <input type="checkbox" id="consent"/> You agree to be contacted about your message.
+            </label>
+            <button class="btn primary" type="submit"><i data-lucide="send"></i> Send Message</button>
+            <p class="hint">This demo stores messages in localStorage only. Connect to your backend to receive emails.</p>
+          </form>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Find me online</h3>
+          <p class="muted">Open to internships, contracts, and collabs.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px">
+            <a class="btn" href="https://github.com/Lexi-Inxide"><i data-lucide="github"></i> GitHub</a>
+            <a class="btn" href="https://www.instagram.com/magarrrr_x/?hl=en"><i data-lucide="instagram"></i> Intsagram</a>
+            <a class="btn" href="https://www.facebook.com/ds.magar.416997"><i data-lucide="facebook"></i> Facebook</a>
+            <a class="btn" href="https://www.tiktok.com/@shresthaniyal?is_from_webapp=1&sender_device=pc"><i data-lucide="tiktok"></i> Tiktok</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div>© <span id="year"></span> Sonu — Crafted with ❤️</div>
+    </div>
+  </footer>
+
+  <script>
+    // Icons
+    lucide.createIcons();
+
+    // Typewriter effect for the lead text
+    const lines = [
+      "Clean code. Crisp UI. Real impact.",
+      "Full‑stack apps with real polish.",
+      "C#, Python, and Web — done right."
+    ];
+    let idx=0; const el=document.getElementById('typeTarget');
+    function typeLine(){
+      const text = lines[idx%lines.length];
+      let i=0; el.textContent="";
+      const t = setInterval(()=>{
+        el.textContent = text.slice(0, ++i);
+        if(i===text.length){ clearInterval(t); setTimeout(()=>{ idx++; typeLine(); }, 1300); }
+      }, 28);
+    }
+    setTimeout(typeLine, 600);
+
+    // Contact form demo storage
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if(!document.getElementById('consent').checked){
+        alert('Please allow contact consent.');
+        return;
+      }
+      const data = Object.fromEntries(new FormData(form).entries());
+      const inbox = JSON.parse(localStorage.getItem('inbox')||'[]');
+      inbox.push({...data, ts: new Date().toISOString()});
+      localStorage.setItem('inbox', JSON.stringify(inbox));
+      form.reset();
+      alert('Message saved locally! (Wire up a backend to receive emails)');
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Center nav buttons nicely on larger screens
+    window.addEventListener('resize', ()=>{});
+  </script>
+</body>
+</html>
